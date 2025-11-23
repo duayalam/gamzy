@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración</title>
+    <link rel="icon" type="image/png" href="../icon.png">
+    <link href="output.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 text-gray-800 min-h-screen p-8">
+    
+    <!-- Panel de Configuración -->
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Header -->
+        <div class="mb-8">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 mb-6">
+                <img src="../icon.png" alt="Logo" class="h-16 w-16 rounded-xl" onerror="this.style.display='none'">
+                <div>
+                    <h1 class="text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600">
+                        ⚙️ CONFIGURACIÓN
+                    </h1>
+                </div>
+            </div>
+            <p class="text-gray-600">Personaliza tu aplicación de kiosco</p>
+        </div>
+
+        <!-- Formulario de Configuración -->
+        <div class="bg-white/90 backdrop-blur-xl border border-gray-200 rounded-3xl p-8">
+            
+            <!-- Información de la App -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-blue-600">📱 Información de la Aplicación</h2>
+                
+                <div class="space-y-4">
+                    <!-- Nombre de la App -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-700">Nombre de la Aplicación</label>
+                        <input 
+                            type="text" 
+                            id="appName" 
+                            class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                            placeholder="GAMZY"
+                        />
+                    </div>
+
+                    <!-- URL del Logo -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-700">URL o Ruta del Logo</label>
+                        <input 
+                            type="text" 
+                            id="logoUrl" 
+                            class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                            placeholder="logo.png o https://ejemplo.com/logo.png"
+                        />
+                        <p class="text-xs text-gray-500 mt-1">Dejar vacío para usar icono por defecto</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuración de Tiempo -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-blue-600">⏱️ Tiempo de Juego</h2>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">Minutos por Sesión</label>
+                    <input 
+                        type="number" 
+                        id="gameMinutes" 
+                        min="1" 
+                        max="120"
+                        class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                        placeholder="60"
+                    />
+                    <p class="text-xs text-gray-500 mt-1">Tiempo que durará cada sesión de juego después de escanear</p>
+                </div>
+            </div>
+
+            <!-- APIs y Validación -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-blue-600">🔗 APIs y Validación</h2>
+                
+                <div class="space-y-4">
+                    <!-- URL de Validación -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-700">URL de Validación de Código</label>
+                        <input 
+                            type="url" 
+                            id="validationUrl" 
+                            class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                            placeholder="https://api.ejemplo.com/validate"
+                        />
+                        <p class="text-xs text-gray-500 mt-1">POST con {code: "xxx"} - Responde {valid: true/false}</p>
+                    </div>
+
+                    <!-- URL de Consumo -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-700">URL para Consumir Código</label>
+                        <input 
+                            type="url" 
+                            id="consumeCodeUrl" 
+                            class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                            placeholder="https://api.ejemplo.com/consume"
+                        />
+                        <p class="text-xs text-gray-500 mt-1">POST con {code: "xxx"} - Registra el uso de la tarjeta</p>
+                    </div>
+
+                    <!-- Longitud Mínima del Código -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-700">Longitud Mínima del Código</label>
+                        <input 
+                            type="number" 
+                            id="minCodeLength" 
+                            min="1" 
+                            max="50"
+                            class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                            placeholder="4"
+                        />
+                    </div>
+
+                    <!-- Token de API -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-700">Token de API (Bearer Token)</label>
+                        <input 
+                            type="password" 
+                            id="apiToken" 
+                            class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                            placeholder="tu_token_secreto_aqui"
+                        />
+                        <p class="text-xs text-gray-500 mt-1">Se enviará como "Authorization: Bearer [token]" en los headers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seguridad -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-blue-600">🔒 Seguridad</h2>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">Contraseña de Configuración</label>
+                    <input 
+                        type="password" 
+                        id="settingsPassword" 
+                        class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                        placeholder="Nueva contraseña"
+                    />
+                    <p class="text-xs text-gray-500 mt-1">Cambiar contraseña para acceder a configuración (Ctrl+Shift+S)</p>
+                </div>
+            </div>
+
+            <!-- Desarrollo -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-blue-600">🛠️ Desarrollo</h2>
+                
+                <div class="flex items-center">
+                    <input 
+                        type="checkbox" 
+                        id="showDevTools" 
+                        class="w-5 h-5 bg-gray-50 border-2 border-gray-200 rounded text-blue-600 focus:ring-2 focus:ring-blue-500/20"
+                    />
+                    <label class="ml-3 text-gray-700">Mostrar DevTools al iniciar</label>
+                </div>
+            </div>
+
+            <!-- Actualizaciones -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-blue-600">🔄 Actualizaciones</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-3">Versión actual: <span id="current-version" class="font-bold text-gray-800">1.0.0</span></p>
+                        <button 
+                            id="checkUpdatesBtn"
+                            class="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold py-3 px-6 rounded-xl transition duration-300"
+                        >
+                            🔍 Buscar Actualizaciones
+                        </button>
+                    </div>
+                    
+                    <div id="updateStatus" class="hidden p-4 rounded-xl"></div>
+                </div>
+            </div>
+
+            <!-- Mensaje de Estado -->
+            <div id="statusMessage" class="mb-4 hidden"></div>
+
+            <!-- Botones -->
+            <div class="flex gap-4">
+                <button 
+                    id="saveBtn"
+                    class="flex-1 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-bold py-4 px-6 rounded-xl transition duration-300"
+                >
+                    💾 Guardar Configuración
+                </button>
+                
+                <button 
+                    id="cancelBtn"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-4 px-6 rounded-xl transition duration-300"
+                >
+                    ❌ Cancelar
+                </button>
+            </div>
+        </div>
+
+        <!-- Instrucciones -->
+        <div class="mt-8 bg-blue-50 border-2 border-blue-200 rounded-xl p-6">
+            <h3 class="text-lg font-bold mb-2 text-blue-600">💡 Instrucciones</h3>
+            <ul class="text-sm text-gray-700 space-y-1">
+                <li>• Haz clic en el botón ⚙️ (esquina superior derecha) o presiona <kbd class="bg-gray-200 px-2 py-1 rounded text-gray-700">Ctrl + Shift + S</kbd></li>
+                <li>• Las URLs de API son opcionales. Si están vacías, validará localmente</li>
+                <li>• Los cambios requieren reiniciar la aplicación para aplicarse completamente</li>
+                <li>• La contraseña se guarda en el archivo de configuración</li>
+                <li>• El logo se ajusta automáticamente manteniendo su proporción (altura: 80px)</li>
+                <li>• <strong>La app busca actualizaciones automáticamente al iniciar</strong></li>
+                <li>• También puedes buscar actualizaciones manualmente desde esta sección</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+            <p class="text-sm text-gray-600">
+                Hecho por 
+                <a href="https://codertech.com.co" target="_blank" class="text-blue-600 hover:text-purple-600 font-semibold transition-colors duration-300">
+                    CoderTech
+                </a>
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+                <a href="https://codertech.com.co" target="_blank" class="hover:text-gray-700 transition-colors duration-300">
+                    codertech.com.co
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>
+

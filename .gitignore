@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.exe
+*.dmg
+*.AppImage
+
+# Electron builder
+out/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Config files (cada usuario tiene el suyo)
+config.json
+
+# CSS compilado (se regenera)
+public_html/output.css
+

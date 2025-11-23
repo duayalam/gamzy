@@ -1,0 +1,64 @@
+{
+  "name": "gamzy",
+  "version": "1.0.0",
+  "description": "Sistema de control de tiempo con tarjetas NFC para kioscos",
+  "license": "ISC",
+  "author": "CoderTech",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:css": "npx tailwindcss -i ./src/input.css -o ./public_html/output.css --watch",
+    "build:css:prod": "npx tailwindcss -i ./src/input.css -o ./public_html/output.css --minify",
+    "dev": "npm run build:css",
+    "build": "npm run build:css:prod && electron-builder",
+    "build:win": "npm run build:css:prod && electron-builder --win",
+    "publish": "npm run build:css:prod && electron-builder --publish always",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.22",
+    "electron": "^39.2.3",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.18"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.8"
+  },
+  "build": {
+    "appId": "com.codertech.gamzy",
+    "productName": "Gamzy",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/*.ts",
+      "!*.map",
+      "!{.git,.github,.vscode,docs,node_modules}",
+      "node_modules/electron-updater/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "config.json",
+        "to": "config.json"
+      }
+    ],
+    "win": {
+      "target": ["nsis"],
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "duayalam",
+      "repo": "gamzy"
+    }
+  }
+}

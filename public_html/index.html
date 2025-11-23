@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="app-title">Gamzy</title>
+    <link rel="icon" type="image/png" href="../icon.png">
+    <link href="output.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 text-gray-800 min-h-screen flex items-center justify-center overflow-hidden">
+    
+    <!-- Logo en esquina superior izquierda -->
+    <div class="absolute top-6 left-6 z-50">
+        <img id="header-logo" src="../icon.png" alt="Logo" class="h-12 w-12 rounded-xl" onerror="this.style.display='none'">
+    </div>
+    
+    <!-- Botón de Configuración -->
+    <button 
+        id="settings-btn"
+        class="absolute top-6 right-6 z-50 bg-white/90 hover:bg-gradient-to-br hover:from-blue-500 hover:to-purple-500 backdrop-blur-lg border border-gray-200 hover:border-transparent rounded-2xl p-3 transition-all duration-300 hover:scale-110 group"
+        title="Configuración (Ctrl+Shift+S)"
+    >
+        <svg class="w-8 h-8 text-gray-600 group-hover:text-white group-hover:rotate-90 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+    </button>
+    
+    <!-- Efectos de fondo -->
+    <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-300 to-purple-300 rounded-full filter blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-purple-300 to-pink-300 rounded-full filter blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="relative z-10 text-center max-w-2xl px-8">
+        
+        <!-- Logo/Título -->
+        <div class="mb-12">
+            <div id="logo-container" class="inline-block p-6  rounded-3xl backdrop-blur-xl border border-gray-200 mb-8">
+                <!-- Logo por defecto (SVG) -->
+                <svg id="default-logo" class="h-20 w-auto mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <!-- Logo personalizado (IMG) - oculto por defecto -->
+                <img id="custom-logo" class="h-20 w-auto mx-auto hidden" alt="Logo" />
+            </div>
+            <h1 id="app-name" class="text-6xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600">
+                GAMZY
+            </h1>
+            <div class="h-1 w-32 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Estado: Esperando escaneo -->
+        <div id="scan-state" class="transition-all duration-500">
+            <div class="mb-8">
+                <div class="relative inline-block">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-400 rounded-3xl filter blur-2xl opacity-20 animate-pulse"></div>
+                    <div class="relative bg-white/40 backdrop-blur-xl border border-gray-200 rounded-3xl p-12">
+                        <!-- Icono de escáner de código de barras -->
+                        <svg class="w-32 h-32 mx-auto mb-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                        </svg>
+                        
+                        <!-- Línea de escaneo animada -->
+                        <div class="relative w-64 h-1 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500 to-transparent animate-scan"></div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <p class="text-3xl font-bold text-gray-800">Escanea tu tarjeta</p>
+                            <p class="text-lg text-gray-500">para iniciar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input invisible para capturar el lector de código de barras -->
+            <input 
+                type="text" 
+                id="card-input" 
+                class="opacity-0 absolute inset-0 w-0 h-0"
+                autocomplete="off"
+                autofocus
+            />
+            
+            <p class="mt-6 text-sm text-gray-600">
+                <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse mr-2"></span>
+                Sistema activo
+            </p>
+        </div>
+
+        <!-- Modal de Contraseña (oculto por defecto) -->
+        <div id="password-modal" class="hidden fixed inset-0 bg-gray-900/60 backdrop-blur-md z-50 flex items-center justify-center">
+            <div class="bg-white/95 backdrop-blur-xl border border-gray-200 rounded-3xl p-8 max-w-md w-full mx-4">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">🔒 Acceso a Configuración</h2>
+                <p class="text-gray-600 mb-6">Ingresa la contraseña para continuar</p>
+                
+                <input 
+                    type="password" 
+                    id="password-input" 
+                    class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 text-center text-xl focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all mb-2"
+                    placeholder="Contraseña..."
+                    autocomplete="off"
+                />
+                
+                <p id="password-error" class="text-red-500 text-sm mb-4 hidden">❌ Contraseña incorrecta</p>
+                
+                <div class="flex gap-3">
+                    <button 
+                        id="password-submit" 
+                        class="flex-1 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-bold py-3 px-6 rounded-xl transition duration-300"
+                    >
+                        Acceder
+                    </button>
+                    <button 
+                        id="password-cancel" 
+                        class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-6 rounded-xl transition duration-300"
+                    >
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado: Escaneado exitoso (oculto por defecto) -->
+        <div id="success-state" class="hidden transition-all duration-500">
+            <div class="bg-white/40 backdrop-blur-xl border border-gray-200 rounded-3xl p-8">
+                <svg class="w-24 h-24 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h2 class="text-3xl font-bold text-green-600 mb-2">¡Tarjeta Válida!</h2>
+                <p class="text-gray-600 mb-4">Disfruta tu sesión de juego</p>
+                <div class="text-5xl font-black text-gray-800" id="timer">01:00</div>
+                <p class="text-sm text-gray-500 mt-2">tiempo restante</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="absolute bottom-6 left-0 right-0 z-10">
+        <div class="text-center">
+            <p class="text-sm text-gray-600">
+                Hecho por 
+                <a href="https://codertech.com.co" target="_blank" class="text-blue-600 hover:text-purple-600 font-semibold transition-colors duration-300">
+                    CoderTech
+                </a>
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+                <a href="https://codertech.com.co" target="_blank" class="hover:text-gray-700 transition-colors duration-300">
+                    codertech.com.co
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

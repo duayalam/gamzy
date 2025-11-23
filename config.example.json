@@ -1,0 +1,12 @@
+{
+  "appName": "GAMZY",
+  "logoUrl": "",
+  "gameMinutes": 1,
+  "validationUrl": "",
+  "consumeCodeUrl": "",
+  "apiToken": "",
+  "settingsPassword": "admin123",
+  "minCodeLength": 4,
+  "showDevTools": false
+}
+
